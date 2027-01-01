@@ -43,10 +43,10 @@ const server = http.createServer((req,res)=>{
       state=await page.evaluate(()=>{const o=document.querySelector('#tinyasr-overlay');
         return o?{status:o.querySelector('.status').textContent,en:o.querySelector('.en').textContent,et:o.querySelector('.et').textContent,t:document.querySelector('video').currentTime}:null});
       state.debug=await sw.evaluate(()=>chrome.storage.local.get(['tinyasrDebug','tinyasrModelBase'])).catch(e=>String(e)); console.log(JSON.stringify(state));
-      if(state && /tallin|recognition|welcome|speech/i.test(state.en)) break;
+      if(state && /tallin|recognition|welcome|speech/i.test(state.en) && state.et && state.et.toLowerCase()!==state.en.toLowerCase()) break;
     }
-    await page.waitForTimeout(10000); state=await page.evaluate(()=>{const o=document.querySelector('#tinyasr-overlay');return{status:o.querySelector('.status').textContent,en:o.querySelector('.en').textContent,et:o.querySelector('.et').textContent}}); results.overlay=state;
-    await page.screenshot({path:path.join(__dirname,'screenshot-tinyasr-wasm.png')});
+    await page.waitForTimeout(4000); state=await page.evaluate(()=>{const o=document.querySelector('#tinyasr-overlay');return{status:o.querySelector('.status').textContent,en:o.querySelector('.en').textContent,et:o.querySelector('.et').textContent}}); results.overlay=state;
+    await page.screenshot({path:path.join(__dirname,'screenshot-tinyasr-dual.png')});
     // ET model load check via offscreen page test API (silence -> empty is ok, load must not throw)
     const off=await ctx.newPage();
     await off.goto(`chrome-extension://${results.extensionId}/offscreen.html`,{waitUntil:'commit',timeout:15000}).catch(()=>{}); await off.waitForTimeout(1000);

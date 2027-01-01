@@ -2,8 +2,8 @@
   "extensionId": "pjpamoamnmnnpcjjmbbekakbibnmgmbj",
   "overlay": {
     "status": "TinyASR",
-    "en": "est of real time speech recognition in English. Hillo, welcome to Talin. This is a test of real-time speech recognition in English. Hello, welcome to today Talu",
-    "et": ""
+    "en": "lo, welcome to Talin. This is a test of real time speech recognition in English. To Tallin. This is a test of real-time speech recognition in English. Hello! we",
+    "et": "eech tuvastamine inglise keel tere tere tulemast juurde Talin. see on test reaalajas aeg kõne tuvastamine inglise keel tere tere tulemast juurde Talin. see on test reaalajas"
   },
   "etLoad": {
     "ok": true,

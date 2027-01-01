@@ -27,18 +27,37 @@
     elEN.style.fontSize = elET.style.fontSize = settings.fontSize + "px";
   }
 
-  async function show(text, source) {
+  let translateTimer = null, translating = false;
+  async function translateLatest() {
+    if (translating || !lastText) return;
+    translating = true;
+    const text = lastText, src = settings.sourceLang;
+    try {
+      const other = await TinyTranslator.translate(text, src, src === "en" ? "et" : "en").catch(() => null);
+      // WASM partials stream constantly: never discard a finished
+      // translation just because newer partial text arrived (that left
+      // the ET line permanently empty). Show it, then re-translate latest.
+      if (other) {
+        if (src === "en") elET.textContent = other; else elEN.textContent = other;
+        applySettings();
+      }
+    } finally {
+      translating = false;
+      if (lastText !== text) scheduleTranslate(300);
+    }
+  }
+  function scheduleTranslate(ms = 700) {
+    clearTimeout(translateTimer);
+    translateTimer = setTimeout(translateLatest, ms);
+  }
+  function show(text, source) {
     text = (text || "").replace(/\s+/g, " ").trim();
     if (!text || text === lastText) return;
     lastText = text; lastSource = source;
-    const src = settings.sourceLang; // "en" | "et"
-    // Show source line immediately; translation must not block subtitles.
+    const src = settings.sourceLang;
     if (src === "en") elEN.textContent = text; else elET.textContent = text;
     applySettings(); status(source);
-    const other = await TinyTranslator.translate(text, src, src === "en" ? "et" : "en").catch(() => null);
-    if (text !== lastText || !other) return;
-    if (src === "en") elET.textContent = other; else elEN.textContent = other;
-    applySettings();
+    scheduleTranslate();
   }
 
   // --- Source 1: captions already on the page (works today, no model) ---

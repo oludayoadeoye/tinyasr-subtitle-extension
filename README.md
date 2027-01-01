@@ -127,3 +127,13 @@ harness `run-test-tinyasr.cjs` serving models locally via
 ET model (`hu-fi-et`) also loaded + session started in same run.
 ET translation line was empty in VM (translation APIs 429/CORS there);
 source line now shows immediately without waiting for translation.
+
+## Dual EN+ET in WASM mode (v0.4.1, 1 Jan 2027)
+Fixed race: streaming WASM partials discarded finished translations,
+leaving ET empty. Now debounced translation of latest text, finished
+translation always shown then re-translated. Verified local Chrome,
+no-caption speech video: EN white + ET yellow simultaneously,
+`test-evidence/screenshot-tinyasr-dual.png`, `results-tinyasr.json`.
+ET in VM test is dictionary-grade (MyMemory quota 429 on shared egress,
+Google GTX CORS-blocked from http test origin); real browser uses
+Chrome Translator / background API chain first.

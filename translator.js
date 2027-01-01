@@ -14,7 +14,9 @@
     language: "keel", english: "inglise keel", estonian: "eesti keel",
     you: "sina", i: "mina", we: "meie", and: "ja", is: "on", to: "juurde",
     somebody: "keegi", must: "peab", have: "olema", stolen: "varastanud",
-    crown: "krooni", jewels: "juveelid", the: ""
+    crown: "krooni", jewels: "juveelid", the: "", real: "reaalajas",
+    speech: "kõne", recognition: "tuvastamine", test: "test", this: "see",
+    of: "", in: "", a: "", an: "", hello: "tere", tallinn: "Tallinnasse"
   };
   const DICT_ET_EN = Object.fromEntries(
     Object.entries(DICT_EN_ET).filter(([, v]) => v).map(([k, v]) => [v, k])
@@ -93,13 +95,13 @@
     if (inflight.has(key)) return inflight.get(key);
     const job = (async () => {
       let out = await chromeTranslator(text, from, to);
-      if (!out) out = await backgroundTranslate(text, from, to);
       if (!out) out = await directTranslate(text, from, to);
+      if (!out) out = await backgroundTranslate(text, from, to);
       if (!out || out.trim().toLowerCase() === text.trim().toLowerCase()) {
         const d = dictTranslate(text, from);
         // Only use dictionary if it actually changed something; otherwise
         // prefix honestly so ET line is never just yellow English.
-        out = (d && d.toLowerCase() !== text.toLowerCase()) ? d : ("[ET tõlge pole saadaval] " + text);
+        out = (d && d.toLowerCase() !== text.toLowerCase()) ? d : ((to === "et" ? "[ET tõlge pole saadaval] " : "[EN translation unavailable] ") + text);
       }
       if (cache.size > 500) cache.clear();
       cache.set(key, out);
