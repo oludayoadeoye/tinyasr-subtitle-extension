@@ -5,7 +5,7 @@ on YouTube and other HTML5 video pages.
 
 - English: white line
 - Estonian: yellow line
-- Version: 0.4.1
+- Version: 0.4.2
 
 ## How it works
 

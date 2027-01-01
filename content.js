@@ -1,7 +1,8 @@
 // Dual EN+ET subtitle overlay for YouTube / any HTML5 video page.
 // Pipeline (mode=auto): 1) existing captions (YouTube DOM / textTracks)
-//   2) TinyASR WASM worker fed from video.captureStream() PCM (stub until
-//      wasm+model bundled)  3) Web Speech API on microphone (last resort,
+//   2) TinyASR Rust/WASM in an offscreen document, fed captureStream PCM
+//      (EN/ET model downloads on first use, then cached)
+//   3) Web Speech API on microphone (last resort,
 //      clearly labelled — it hears the room, not the video).
 (function () {
   if (window.__tinyasrInjected) return;

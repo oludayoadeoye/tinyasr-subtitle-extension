@@ -33,7 +33,7 @@
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
   },
-  "description": "Dual English + Estonian subtitles for YouTube/HTML5 video. Real TinyASR Rust WASM on-device transcription (EN/ET models download on first use) + captions fallback.",
+  "description": "Dual English + Estonian subtitles for YouTube and HTML5 video, with on-device TinyASR transcription when captions are missing.",
   "host_permissions": [
     "<all_urls>"
   ],
@@ -46,7 +46,7 @@
     "tabCapture",
     "offscreen"
   ],
-  "version": "0.4.1",
+  "version": "0.4.2",
   "web_accessible_resources": [
     {
       "matches": [
