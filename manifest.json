@@ -1,0 +1,56 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TinyASR Subtitles EN+ET"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "all_frames": true,
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "translator.js",
+        "content.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_idle",
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "description": "Dual English + Estonian subtitles overlay for YouTube and HTML5 video pages. TinyASR WASM-ready, with live-caption and Web Speech fallbacks.",
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "manifest_version": 3,
+  "name": "TinyASR Subtitles EN + ET",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabCapture",
+    "offscreen"
+  ],
+  "version": "0.1.0",
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "resources": [
+        "tinyasr-worker.js",
+        "models/*",
+        "wasm/*"
+      ]
+    }
+  ]
+}

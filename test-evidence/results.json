@@ -1,0 +1,189 @@
+{
+  "extensionLoaded": true,
+  "extensionId": "pjpamoamnmnnpcjjmbbekakbibnmgmbj",
+  "pages": {
+    "html5Track": {
+      "present": true,
+      "status": {
+        "text": "captions",
+        "display": "block",
+        "color": "rgb(255, 255, 255)",
+        "w": 68,
+        "h": 22
+      },
+      "en": {
+        "text": "Hello welcome today",
+        "display": "block",
+        "color": "rgb(255, 255, 255)",
+        "w": 257,
+        "h": 42
+      },
+      "et": {
+        "text": "tere tere tulemast täna",
+        "display": "block",
+        "color": "rgb(255, 233, 168)",
+        "w": 265,
+        "h": 42
+      }
+    },
+    "html5TrackCue2": {
+      "present": true,
+      "status": {
+        "text": "captions",
+        "display": "block",
+        "color": "rgb(255, 255, 255)",
+        "w": 68,
+        "h": 22
+      },
+      "en": {
+        "text": "Thank you good morning people",
+        "display": "block",
+        "color": "rgb(255, 255, 255)",
+        "w": 384,
+        "h": 42
+      },
+      "et": {
+        "text": "aitäh sina hea hommik inimesed",
+        "display": "block",
+        "color": "rgb(255, 233, 168)",
+        "w": 363,
+        "h": 42
+      }
+    },
+    "youtubeSim": {
+      "present": true,
+      "status": {
+        "text": "captions",
+        "display": "block",
+        "color": "rgb(255, 255, 255)",
+        "w": 68,
+        "h": 22
+      },
+      "en": {
+        "text": "Hello welcome today",
+        "display": "block",
+        "color": "rgb(255, 255, 255)",
+        "w": 257,
+        "h": 42
+      },
+      "et": {
+        "text": "tere tere tulemast täna",
+        "display": "block",
+        "color": "rgb(255, 233, 168)",
+        "w": 265,
+        "h": 42
+      }
+    },
+    "youtubeSimCue2": {
+      "present": true,
+      "status": {
+        "text": "captions",
+        "display": "block",
+        "color": "rgb(255, 255, 255)",
+        "w": 68,
+        "h": 22
+      },
+      "en": {
+        "text": "Thank you good morning people",
+        "display": "block",
+        "color": "rgb(255, 255, 255)",
+        "w": 384,
+        "h": 42
+      },
+      "et": {
+        "text": "aitäh sina hea hommik inimesed",
+        "display": "block",
+        "color": "rgb(255, 233, 168)",
+        "w": 363,
+        "h": 42
+      }
+    },
+    "noVideo": {
+      "present": true,
+      "status": {
+        "text": "",
+        "display": "none",
+        "color": "rgb(255, 255, 255)",
+        "w": 0,
+        "h": 0
+      },
+      "en": {
+        "text": "",
+        "display": "none",
+        "color": "rgb(255, 255, 255)",
+        "w": 0,
+        "h": 0
+      },
+      "et": {
+        "text": "",
+        "display": "none",
+        "color": "rgb(255, 233, 168)",
+        "w": 0,
+        "h": 0
+      }
+    },
+    "youtubeReal": {
+      "ccPressed": "true",
+      "title": "Me at the zoo - YouTube",
+      "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+      "captionSegments": [],
+      "videoState": {
+        "paused": false,
+        "currentTime": 11.59,
+        "duration": 19.021,
+        "readyState": 4
+      },
+      "overlay": {
+        "present": true,
+        "status": {
+          "text": "TinyASR worker blocked by page CSP — captions fallback",
+          "display": "block",
+          "color": "rgb(255, 255, 255)",
+          "w": 340,
+          "h": 22
+        },
+        "en": {
+          "text": "",
+          "display": "none",
+          "color": "rgb(255, 255, 255)",
+          "w": 0,
+          "h": 0
+        },
+        "et": {
+          "text": "",
+          "display": "none",
+          "color": "rgb(255, 233, 168)",
+          "w": 0,
+          "h": 0
+        }
+      }
+    }
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 ()",
+    "Creating a worker from 'blob:https://www.youtube.com/902fbeaf-9067-4969-953e-efce66166c2a' violates the following Content Security Policy directive: \"script-src 'unsafe-eval' 'self' 'unsafe-inline' https://www.google.com https://apis.google.com https://ssl.gstatic.com https://www.gstatic.com https:/",
+    "An SSL certificate error occurred when fetching the script.",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "pageerror: TypeError: Cannot read properties of null (reading 'sampleRate')",
+    "pageerror: TypeError: Cannot read properties of null (reading 'sampleRate')",
+    "pageerror: TypeError: Cannot read properties of null (reading 'sampleRate')",
+    "pageerror: TypeError: Cannot read properties of null (reading 'sampleRate')",
+    "Creating a worker from 'blob:https://www.youtube.com/bb6d9f81-32c2-4431-ae21-52b5bb0759ce' violates the following Content Security Policy directive: \"script-src 'unsafe-eval' 'self' 'unsafe-inline' https://www.google.com https://apis.google.com https://ssl.gstatic.com https://www.gstatic.com https:/",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Creating a worker from 'blob:https://www.youtube.com/0c9e03f8-82d1-4766-9772-bbf34400f73f' violates the following Content Security Policy directive: \"script-src 'unsafe-eval' 'self' 'unsafe-inline' https://www.google.com https://apis.google.com https://ssl.gstatic.com https://www.gstatic.com https:/",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Creating a worker from 'blob:https://www.youtube.com/54c2babf-4a1c-4b74-89b5-d601d9d087d9' violates the following Content Security Policy directive: \"script-src 'unsafe-eval' 'self' 'unsafe-inline' https://www.google.com https://apis.google.com https://ssl.gstatic.com https://www.gstatic.com https:/",
+    "Creating a worker from 'blob:https://www.youtube.com/2a0047a0-d088-423e-9f16-520a08f1c9b5' violates the following Content Security Policy directive: \"script-src 'unsafe-eval' 'self' 'unsafe-inline' https://www.google.com https://apis.google.com https://ssl.gstatic.com https://www.gstatic.com https:/",
+    "Creating a worker from 'blob:https://www.youtube.com/3732ddb7-f652-474f-860b-071cf9f35676' violates the following Content Security Policy directive: \"script-src 'unsafe-eval' 'self' 'unsafe-inline' https://www.google.com https://apis.google.com https://ssl.gstatic.com https://www.gstatic.com https:/",
+    "Creating a worker from 'blob:https://www.youtube.com/cde9705c-0b3b-40d6-9b08-fc08eca10752' violates the following Content Security Policy directive: \"script-src 'unsafe-eval' 'self' 'unsafe-inline' https://www.google.com https://apis.google.com https://ssl.gstatic.com https://www.gstatic.com https:/"
+  ]
+}

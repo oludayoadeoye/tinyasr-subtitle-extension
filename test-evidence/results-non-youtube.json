@@ -1,0 +1,528 @@
+{
+  "extensionLoaded": true,
+  "extensionId": "pjpamoamnmnnpcjjmbbekakbibnmgmbj",
+  "sites": {
+    "mdn-track": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track",
+      "title": "<track> HTML embed text track element - HTML | MDN",
+      "overlay": {
+        "present": true,
+        "status": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "en": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "et": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "videos": []
+      },
+      "frames": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "en": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "et": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "videos": []
+          }
+        },
+        {
+          "url": "https://86373459-0b11-4668-9630-d764a862d9ae.mdnplay.dev/runner.html?uuid=86373459-0b11-4668-9630-d764a862d9ae&state=jZD",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "captions",
+              "display": "block",
+              "w": 68,
+              "h": 22
+            },
+            "en": {
+              "text": "Somebody must've stolen the crown jewels",
+              "display": "block",
+              "w": 142,
+              "h": 160
+            },
+            "et": {
+              "text": "Somebody must've stolen the crown jewels",
+              "display": "block",
+              "w": 142,
+              "h": 160
+            },
+            "videos": [
+              {
+                "src": "https://86373459-0b11-4668-9630-d764a862d9ae.mdnplay.dev/shared-assets/videos/friday.mp4",
+                "paused": false,
+                "currentTime": 5.93,
+                "duration": 6.166,
+                "readyState": 4,
+                "tracks": [
+                  {
+                    "kind": "captions",
+                    "label": "English",
+                    "language": "en",
+                    "mode": "showing",
+                    "activeCues": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "wikimedia-commons": {
+      "url": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+      "title": "File:Big Buck Bunny 4K.webm - Wikimedia Commons",
+      "overlay": {
+        "present": true,
+        "status": {
+          "text": "TinyASR WASM/model not bundled yet — using caption/WebSpeech fallback.",
+          "display": "block",
+          "w": 451,
+          "h": 22
+        },
+        "en": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "et": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "videos": [
+          {
+            "src": "",
+            "paused": false,
+            "currentTime": 0,
+            "duration": null,
+            "readyState": 0,
+            "tracks": []
+          },
+          {
+            "src": "",
+            "paused": false,
+            "currentTime": 0,
+            "duration": null,
+            "readyState": 0,
+            "tracks": []
+          }
+        ]
+      },
+      "frames": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "TinyASR WASM/model not bundled yet — using caption/WebSpeech fallback.",
+              "display": "block",
+              "w": 451,
+              "h": 22
+            },
+            "en": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "et": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "videos": [
+              {
+                "src": "",
+                "paused": false,
+                "currentTime": 0,
+                "duration": null,
+                "readyState": 0,
+                "tracks": []
+              },
+              {
+                "src": "",
+                "paused": false,
+                "currentTime": 0,
+                "duration": null,
+                "readyState": 0,
+                "tracks": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "archive-org": {
+      "url": "https://archive.org/details/BigBuckBunny_124",
+      "title": "Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive",
+      "overlay": {
+        "present": true,
+        "status": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "en": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "et": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "videos": []
+      },
+      "frames": [
+        {
+          "url": "https://archive.org/details/BigBuckBunny_124",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "en": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "et": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "videos": []
+          }
+        }
+      ]
+    },
+    "w3schools-video": {
+      "url": "https://www.w3schools.com/html/html5_video.asp",
+      "title": "HTML Video",
+      "overlay": {
+        "present": true,
+        "status": {
+          "text": "TinyASR WASM/model not bundled yet — using caption/WebSpeech fallback.",
+          "display": "block",
+          "w": 451,
+          "h": 22
+        },
+        "en": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "et": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "videos": [
+          {
+            "src": "https://www.w3schools.com/html/mov_bbb.mp4",
+            "paused": true,
+            "currentTime": 10.03,
+            "duration": 10.026667,
+            "readyState": 4,
+            "tracks": []
+          },
+          {
+            "src": "https://www.w3schools.com/html/mov_bbb.mp4",
+            "paused": true,
+            "currentTime": 10.03,
+            "duration": 10.026667,
+            "readyState": 4,
+            "tracks": []
+          }
+        ]
+      },
+      "frames": [
+        {
+          "url": "https://www.w3schools.com/html/html5_video.asp",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "TinyASR WASM/model not bundled yet — using caption/WebSpeech fallback.",
+              "display": "block",
+              "w": 451,
+              "h": 22
+            },
+            "en": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "et": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "videos": [
+              {
+                "src": "https://www.w3schools.com/html/mov_bbb.mp4",
+                "paused": true,
+                "currentTime": 10.03,
+                "duration": 10.026667,
+                "readyState": 4,
+                "tracks": []
+              },
+              {
+                "src": "https://www.w3schools.com/html/mov_bbb.mp4",
+                "paused": true,
+                "currentTime": 10.03,
+                "duration": 10.026667,
+                "readyState": 4,
+                "tracks": []
+              }
+            ]
+          }
+        },
+        {
+          "url": "about:blank",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "en": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "et": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "videos": []
+          }
+        },
+        {
+          "url": "about:blank",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "en": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "et": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "videos": []
+          }
+        },
+        {
+          "url": "about:blank",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "TinyASR WASM/model not bundled yet — using caption/WebSpeech fallback.",
+              "display": "block",
+              "w": 132,
+              "h": 103
+            },
+            "en": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "et": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "videos": [
+              {
+                "src": "data:video/mp4;base64,AAAAHGZ0eXBpc29tAAACAGlzb21pc28ybXA0MQAAAv9tb292AAAAbG12aGQAAAAAAAAAAAAAAAAAAAPoAAABgAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAA",
+                "paused": true,
+                "currentTime": 0,
+                "duration": 0.256,
+                "readyState": 4,
+                "tracks": []
+              }
+            ]
+          }
+        },
+        {
+          "url": "about:blank",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "en": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "et": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "videos": []
+          }
+        }
+      ]
+    },
+    "vimeo": {
+      "url": "https://vimeo.com/76979871",
+      "title": "The New Vimeo Player (You Know, For Videos)",
+      "overlay": {
+        "present": true,
+        "status": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "en": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "et": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "videos": []
+      },
+      "frames": [
+        {
+          "url": "https://vimeo.com/76979871",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "en": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "et": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "videos": []
+          }
+        },
+        {
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/06cwv/0x4AAAAAAAe0ufFllHGZPwDJ/auto",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "en": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "et": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "videos": []
+          }
+        }
+      ]
+    }
+  },
+  "consoleErrors": [
+    "Creating a worker from 'blob:https://86373459-0b11-4668-9630-d764a862d9ae.mdnplay.dev/efbfd9ce-5f4d-4fa9-9d7c-6aec715e6b60' violates the following Content Security Policy directive: \"worker-src 'self'\". The action has been blocked.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+    "Error: <svg> attribute preserveAspectRatio: Trailing garbage, \"xMinYMin none\".",
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%o font-size:0;color:transparent {}",
+    "%c%o font-size:0;color:transparent {}"
+  ]
+}

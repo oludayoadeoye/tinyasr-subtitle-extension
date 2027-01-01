@@ -1,0 +1,7 @@
+#tinyasr-overlay{position:fixed;left:50%;transform:translateX(-50%);bottom:9vh;z-index:2147483647;max-width:min(920px,94vw);text-align:center;pointer-events:none;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#tinyasr-overlay .line{display:block;margin:4px auto;padding:6px 14px;border-radius:10px;background:rgba(0,0,0,.78);color:#fff;line-height:1.35;width:fit-content;max-width:100%}
+#tinyasr-overlay .en{font-weight:650}
+#tinyasr-overlay .et{color:#ffe9a8}
+#tinyasr-overlay .status{font-size:12px;background:rgba(20,60,120,.85);padding:3px 10px}
+#tinyasr-overlay.hidden{display:none}
+#tinyasr-overlay .line:empty{display:none}

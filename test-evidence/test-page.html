@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>TinyASR test page</title>
+<body style="margin:0;background:#111;color:#fff;font-family:sans-serif">
+<h2 style="padding:12px">TinyASR extension test — HTML5 video + captions track</h2>
+<video id="v" width="960" height="540" controls autoplay muted loop playsinline src="test-video.mp4">
+  <track kind="captions" label="English" srclang="en" src="captions.vtt" default>
+</video>
+<script>
+  const v=document.getElementById('v');
+  v.addEventListener('loadedmetadata',()=>{ if(v.textTracks[0]) v.textTracks[0].mode='showing'; v.play().catch(()=>{}); });
+</script></body>

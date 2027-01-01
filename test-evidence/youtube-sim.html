@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>YouTube caption DOM simulation</title>
+<body style="margin:0;background:#000;color:#fff;font-family:sans-serif">
+<h2 style="padding:12px">Simulated YouTube player caption DOM</h2>
+<div style="width:960px;height:540px;background:linear-gradient(135deg,#234,#642);position:relative">
+  <div class="ytp-caption-window-container" style="position:absolute;bottom:60px;left:0;right:0;text-align:center">
+    <span class="ytp-caption-segment" id="cap" style="background:rgba(0,0,0,.7);padding:4px 10px;font-size:24px">Hello welcome today</span>
+  </div>
+</div>
+<video width="320" height="180" muted loop autoplay src="test-video.mp4"></video>
+<script>setTimeout(()=>{document.getElementById('cap').textContent='Thank you good morning people';},3500);</script>
+</body>

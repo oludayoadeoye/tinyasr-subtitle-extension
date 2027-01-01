@@ -1,0 +1,82 @@
+# TinyASR Subtitles EN + ET — Chrome MV3 extension (v0.1.0)
+
+Dual English + Estonian subtitle overlay for YouTube and any HTML5 video page.
+
+## Install / test (2 minutes)
+1. Unzip `tinyasr-subtitle-extension.zip` (or use this folder).
+2. Chrome → `chrome://extensions` → enable **Developer mode** (top right).
+3. **Load unpacked** → select this folder.
+4. Open a YouTube video, turn **CC on** (English). You should see the overlay:
+   white English line + yellow Estonian line near the bottom.
+5. Click the extension icon: toggle EN/ET, source language (EN/ET audio),
+   mode, font size. Changes apply live.
+6. Test on any site with an HTML5 `<video>` + caption track — same overlay.
+7. Mic test: popup → Mode = "Microphone (Web Speech)", allow mic, speak
+   English/Estonian. This hears your room, not the video — fallback only.
+
+## What works today vs stub
+| Path | Status |
+|---|---|
+| YouTube CC / HTML5 textTracks → overlay | ✅ works now |
+| EN↔ET translation | Chrome built-in Translator API if available; else tiny offline dictionary stub (demo words only) |
+| Video audio capture | `video.captureStream()` → 16kHz PCM → worker. Blocked/silent on some DRM/CORS/MSE (incl. often YouTube) |
+| TinyASR WASM | **Stub** (`tinyasr-worker.js`): interface final, no wasm/model bundled, never fabricates text |
+| Web Speech | ✅ mic fallback, `en-US` / `et-EE` |
+| tabCapture | permission + background stream-id handler ready; needs offscreen document to consume (next step) |
+
+## Making TinyASR real
+1. Build from source (Apache-2.0 since 29 Dec 2026; **not** crates.io, still
+   GPL-3.0): `git clone https://github.com/dkaraush/tinyasr`
+2. Compile the Rust runtime to WebAssembly, place in `wasm/`
+   (`tinyasr.js`, `tinyasr_bg.wasm`).
+3. Language packs are 30–38 MiB each (EN and ET packs exist per Adeoye) —
+   too large to bundle comfortably / for Web Store. Host on Cloudflare R2 or
+   Hugging Face, fetch on first use, cache in OPFS/Cache Storage.
+4. Implement `init()` + PCM feeding in `tinyasr-worker.js` (TODOs marked).
+5. For YouTube audio where captureStream is silent: finish the
+   `chrome.tabCapture` + offscreen-document path (background handler exists).
+
+## Files
+`manifest.json` MV3 · `content.js/css` overlay+capture · `translator.js`
+EN↔ET · `tinyasr-worker.js` WASM stub · `popup.html/js/css` settings ·
+`background.js` defaults + tabCapture.
+
+## Privacy
+Caption mode reads text already on the page. Mic mode uses Chrome's speech
+service. TinyASR mode (once bundled) is fully on-device/offline.
+
+## Local Chrome test (1 Jan 2027, Playwright + Chrome for Testing 159, Xvfb)
+Harness + screenshots + `results.json` in `test-evidence/`
+(`xvfb-run -a node test-evidence/run-test.cjs`, needs
+`NODE_PATH=~/workspace/tools/node_modules` and the local auth-proxy on
+127.0.0.1:18080 for real-YouTube egress).
+- Extension loads unpacked (service worker up). ✅
+- HTML5 `<video>` + captions `<track>`: overlay EN (white) + ET (yellow),
+  both cues, updates on cue change. ✅ screenshot-html5-track*.png
+- Simulated YouTube caption DOM (`.ytp-caption-segment`): same, both cues. ✅
+- Non-video page: overlay fully hidden (empty-pill bug fixed). ✅
+- Real YouTube ("Me at the zoo", CC on, video playing): overlay present,
+  but no caption segments rendered in this VM session (caption fetch
+  blocked via proxy) and the TinyASR worker is blocked by YouTube page
+  CSP even via Blob URL — status pill says so honestly. Fix for real
+  TinyASR on YouTube: run it in an **offscreen extension document**
+  (extension CSP) and message PCM/transcripts to the content script.
+- ET line in tests is the dictionary stub (Chrome Translator API not
+  available in this Chrome build), e.g. "aitäh sina hea hommik inimesed".
+
+## Non-YouTube public-site test (1 Jan 2027)
+Harness `test-evidence/run-test-non-youtube.cjs` (batch 2 via `SITES2=1`),
+results `results-non-youtube.json` / `results-non-youtube-batch2.json`,
+screenshots `screenshot-nonyt-*.png`.
+- MDN `<track>` page + MDN interactive demo: ✅ EN/ET overlay from the
+  captions track ("Somebody must've stolen the crown jewels"; ET line
+  identical — dictionary stub has none of those words). This required a
+  fix: `all_frames: true` + `match_about_blank` + `match_origin_as_fallback`
+  in manifest.json, because MDN/Vimeo/TED-style players live in iframes.
+- W3Schools HTML5 video + Shaka Player demo + Wikimedia Commons
+  (Big Buck Bunny): video detected, no caption text available/active, so
+  overlay showed the honest "TinyASR WASM/model not bundled yet" status.
+  Wikimedia 4K video did not progress in the VM (currentTime 0).
+- Archive.org + Vimeo pages: overlay injected, but no `<video>` in any
+  frame in this VM session (player did not load); TED page failed to load
+  through the VM proxy (ERR_EMPTY_RESPONSE). Not verified there yet.

@@ -1,0 +1,4 @@
+body{width:260px;font-family:system-ui,sans-serif;padding:12px 14px;color:#111}
+h1{font-size:16px;margin:0}.sub{color:#666;margin:2px 0 10px;font-size:12px}
+label{display:block;margin:9px 0;font-size:13px}select{width:100%;margin-top:3px;padding:5px}
+input[type=range]{width:100%}.note{font-size:11px;color:#777;line-height:1.4}

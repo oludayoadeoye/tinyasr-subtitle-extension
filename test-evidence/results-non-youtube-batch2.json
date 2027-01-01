@@ -1,0 +1,186 @@
+{
+  "extensionLoaded": true,
+  "extensionId": "pjpamoamnmnnpcjjmbbekakbibnmgmbj",
+  "sites": {
+    "mdn-interactive-track": {
+      "url": "https://interactive-examples.mdn.mozilla.net/pages/tabbed/track.html",
+      "title": "HTML Demo: <track>",
+      "overlay": {
+        "present": true,
+        "status": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "en": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "et": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "videos": []
+      },
+      "frames": [
+        {
+          "url": "https://interactive-examples.mdn.mozilla.net/pages/tabbed/track.html",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "en": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "et": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "videos": []
+          }
+        },
+        {
+          "url": "about:srcdoc",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "captions",
+              "display": "block",
+              "w": 68,
+              "h": 22
+            },
+            "en": {
+              "text": "Somebody must've stolen the crown jewels",
+              "display": "block",
+              "w": 219,
+              "h": 101
+            },
+            "et": {
+              "text": "Somebody must've stolen the crown jewels",
+              "display": "block",
+              "w": 219,
+              "h": 101
+            },
+            "videos": [
+              {
+                "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+                "paused": false,
+                "currentTime": 5.93,
+                "duration": 6.166,
+                "readyState": 4,
+                "tracks": [
+                  {
+                    "kind": "captions",
+                    "label": "",
+                    "language": "en",
+                    "mode": "showing",
+                    "activeCues": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "shaka-demo": {
+      "url": "https://shaka-project.github.io/shaka-player-release/demo/#build=uncompiled",
+      "title": "Shaka Player Demo",
+      "overlay": {
+        "present": true,
+        "status": {
+          "text": "TinyASR WASM/model not bundled yet — using caption/WebSpeech fallback.",
+          "display": "block",
+          "w": 451,
+          "h": 22
+        },
+        "en": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "et": {
+          "text": "",
+          "display": "none",
+          "w": 0,
+          "h": 0
+        },
+        "videos": [
+          {
+            "src": "",
+            "paused": false,
+            "currentTime": 0,
+            "duration": null,
+            "readyState": 0,
+            "tracks": []
+          }
+        ]
+      },
+      "frames": [
+        {
+          "url": "https://shaka-project.github.io/shaka-player-release/demo/#build=uncompiled",
+          "overlay": {
+            "present": true,
+            "status": {
+              "text": "TinyASR WASM/model not bundled yet — using caption/WebSpeech fallback.",
+              "display": "block",
+              "w": 451,
+              "h": 22
+            },
+            "en": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "et": {
+              "text": "",
+              "display": "none",
+              "w": 0,
+              "h": 0
+            },
+            "videos": [
+              {
+                "src": "",
+                "paused": false,
+                "currentTime": 0,
+                "duration": null,
+                "readyState": 0,
+                "tracks": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ted-talk": {
+      "error": "Error: page.goto: net::ERR_EMPTY_RESPONSE at https://www.ted.com/talks/ken_robinson_do_schools_kill_creativity\nCall log:\n  - navigating to \"https://www.ted.com/talks/ken_robinson_do_schools_kill_creativity\", waiting until \"commit\"\n"
+    },
+    "wikimedia-small": {
+      "error": "Error: page.goto: Navigation to \"https://commons.wikimedia.org/wiki/File:Curiosity%27s_Seven_Minutes_of_Terror.ogv\" is interrupted by another navigation to \"chrome-error://chromewebdata/\"\nCall log:\n  - navigating to \"https://commons.wikimedia.org/wiki/File:Curiosity%27s_Seven_Minutes_of_Terror.ogv\", waiting until \"commit\"\n"
+    }
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "An SSL certificate error occurred when fetching the script.",
+    "unhandledrejection SecurityError: Failed to register a ServiceWorker for scope ('https://shaka-project.github.io/shaka-player-release/demo/') with script ('https://shaka-project.github.io/shaka-player-release/demo/service_worker.js'): An SSL certific",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}
