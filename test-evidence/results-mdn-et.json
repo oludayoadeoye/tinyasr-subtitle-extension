@@ -1,0 +1,23 @@
+{
+  "extensionLoaded": true,
+  "extensionId": "pjpamoamnmnnpcjjmbbekakbibnmgmbj",
+  "overlay": {
+    "frameUrl": "about:srcdoc",
+    "status": {
+      "text": "captions",
+      "display": "block",
+      "color": "rgb(255, 255, 255)"
+    },
+    "en": {
+      "text": "Somebody must've stolen the crown jewels",
+      "display": "block",
+      "color": "rgb(255, 255, 255)"
+    },
+    "et": {
+      "text": "Keegi vist varastas kroonijuveelid",
+      "display": "block",
+      "color": "rgb(255, 233, 168)"
+    }
+  },
+  "etDistinctFromEn": true
+}

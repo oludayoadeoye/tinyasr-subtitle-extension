@@ -1,4 +1,4 @@
-# TinyASR Subtitles EN + ET — Chrome MV3 extension (v0.1.0)
+# TinyASR Subtitles EN + ET — Chrome MV3 extension (v0.2.0)
 
 Dual English + Estonian subtitle overlay for YouTube and any HTML5 video page.
 
@@ -18,7 +18,7 @@ Dual English + Estonian subtitle overlay for YouTube and any HTML5 video page.
 | Path | Status |
 |---|---|
 | YouTube CC / HTML5 textTracks → overlay | ✅ works now |
-| EN↔ET translation | Chrome built-in Translator API if available; else tiny offline dictionary stub (demo words only) |
+| EN↔ET translation | ✅ Chrome Translator API → background free APIs (MyMemory → Google GTX → LibreTranslate) → content-script direct fetch → dictionary last resort; cached in memory + chrome.storage.local |
 | Video audio capture | `video.captureStream()` → 16kHz PCM → worker. Blocked/silent on some DRM/CORS/MSE (incl. often YouTube) |
 | TinyASR WASM | **Stub** (`tinyasr-worker.js`): interface final, no wasm/model bundled, never fabricates text |
 | Web Speech | ✅ mic fallback, `en-US` / `et-EE` |
@@ -80,3 +80,22 @@ screenshots `screenshot-nonyt-*.png`.
 - Archive.org + Vimeo pages: overlay injected, but no `<video>` in any
   frame in this VM session (player did not load); TED page failed to load
   through the VM proxy (ERR_EMPTY_RESPONSE). Not verified there yet.
+
+## ET translation fix (1 Jan 2027, v0.2.0)
+Dictionary stub left unknown words as yellow English (MDN screenshot).
+Now: Chrome Translator API first, then background service worker free-API
+chain MyMemory → Google GTX → LibreTranslate public instances, then
+content-script direct fetch (MyMemory/Google, CORS *), dictionary only as
+last resort and never identical-to-EN (honest "[ET tõlge pole saadaval]"
+prefix if all fail). Cache: in-memory + chrome.storage.local.
+Note: MyMemory free quota is per-IP/day (exhausted on shared VM egress,
+429) — Google GTX fallback carried the test. Background SW fetch bypasses
+the VM proxy and fails there; direct content fetch is the VM-proof path,
+background is the CSP-proof path in a normal browser.
+Verified MDN interactive track page, local Chrome:
+EN "Somebody must've stolen the crown jewels" →
+ET "Keegi vist varastas kroonijuveelid" ✅
+`test-evidence/screenshot-mdn-et-fixed.png`, `results-mdn-et.json`,
+harness `run-test-mdn-et.cjs`.
+Privacy note: caption text is sent to the translation APIs above unless
+Chrome on-device Translator is available.
