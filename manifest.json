@@ -33,7 +33,7 @@
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
   },
-  "description": "Dual English + Estonian subtitles overlay for YouTube and HTML5 video pages. TinyASR WASM-ready, with live-caption and Web Speech fallbacks.",
+  "description": "Dual English + Estonian subtitles for YouTube/HTML5 video. Real TinyASR Rust WASM on-device transcription (EN/ET models download on first use) + captions fallback.",
   "host_permissions": [
     "<all_urls>"
   ],
@@ -46,16 +46,15 @@
     "tabCapture",
     "offscreen"
   ],
-  "version": "0.3.0",
+  "version": "0.4.0",
   "web_accessible_resources": [
     {
       "matches": [
         "<all_urls>"
       ],
       "resources": [
-        "tinyasr-worker.js",
-        "models/*",
-        "wasm/*"
+        "wasm/*",
+        "offscreen.html"
       ]
     }
   ],

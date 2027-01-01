@@ -1,4 +1,4 @@
-# TinyASR Subtitles EN + ET — Chrome MV3 extension (v0.2.0)
+# TinyASR Subtitles EN + ET — Chrome MV3 extension (v0.4.0)
 
 Dual English + Estonian subtitle overlay for YouTube and any HTML5 video page.
 
@@ -81,7 +81,7 @@ screenshots `screenshot-nonyt-*.png`.
   frame in this VM session (player did not load); TED page failed to load
   through the VM proxy (ERR_EMPTY_RESPONSE). Not verified there yet.
 
-## ET translation fix (1 Jan 2027, v0.2.0)
+## ET translation fix (1 Jan 2027, v0.4.0)
 Dictionary stub left unknown words as yellow English (MDN screenshot).
 Now: Chrome Translator API first, then background service worker free-API
 chain MyMemory → Google GTX → LibreTranslate public instances, then
@@ -99,3 +99,31 @@ ET "Keegi vist varastas kroonijuveelid" ✅
 harness `run-test-mdn-et.cjs`.
 Privacy note: caption text is sent to the translation APIs above unless
 Chrome on-device Translator is available.
+
+## Real TinyASR Rust WASM (v0.4.0, 1 Jan 2027)
+Built from dkaraush/tinyasr (Apache-2.0) with Rust 1.101 stable,
+wasm32-unknown-unknown, SIMD128 + relaxed-SIMD variants in `wasm/`
+(single-thread; MT build needs nightly+COOP/COEP, not used).
+Engine runs in an offscreen extension document (`offscreen.html/js`),
+so YouTube page CSP cannot block it. Content script captures video
+audio (`captureStream`, 16 kHz PCM16, 0.5 s chunks) -> background relay
+-> offscreen session -> committed/partial events -> EN/ET overlay.
+Models download on first use from Hugging Face TelegramMessenger/TinyASR
+and cache in Cache Storage: EN `en-ru-uk.tzf.gz` (~32 MiB),
+ET `hu-fi-et.tzf.gz` (~37 MiB), Silero VAD (~1.9 MiB). Not bundled in
+the zip (Web Store size). First TinyASR use needs network + ~1 min;
+after that transcription is on-device/offline. Caption text translation
+still uses the provider chain above unless Chrome Translator is present.
+Known limits: captureStream can be silent/blocked on DRM/CORS/MSE video
+(some YouTube); tabCapture path still needs a user-gesture popup flow.
+
+Tested 1 Jan 2027 local Chrome (Playwright, Chrome for Testing 159):
+speech video with NO captions (ffmpeg flite TTS, looped) ->
+captureStream -> offscreen WASM -> overlay EN
+"...real time speech recognition in English. Hello, welcome to..."
+(`test-evidence/screenshot-tinyasr-wasm.png`, `results-tinyasr.json`,
+harness `run-test-tinyasr.cjs` serving models locally via
+`tinyasrModelBase` override because VM proxy blocks HF CDN in Chrome).
+ET model (`hu-fi-et`) also loaded + session started in same run.
+ET translation line was empty in VM (translation APIs 429/CORS there);
+source line now shows immediately without waiting for translation.

@@ -1,0 +1,13 @@
+{
+  "extensionId": "pjpamoamnmnnpcjjmbbekakbibnmgmbj",
+  "overlay": {
+    "status": "TinyASR",
+    "en": "est of real time speech recognition in English. Hillo, welcome to Talin. This is a test of real-time speech recognition in English. Hello, welcome to today Talu",
+    "et": ""
+  },
+  "etLoad": {
+    "ok": true,
+    "text": "",
+    "status": "TinyASR live (et)"
+  }
+}

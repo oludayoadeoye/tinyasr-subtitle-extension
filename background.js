@@ -121,9 +121,32 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     );
     return true; // async
   }
+  if (msg.type === "TINYASR_INIT" || msg.type === "TINYASR_PCM" || msg.type === "TINYASR_STOP") {
+    const tabId = sender.tab && sender.tab.id;
+    Promise.all([ensureOffscreen(), chrome.storage.local.get("tinyasrModelBase").catch(()=>({}))])
+      .then(([,s])=>chrome.runtime.sendMessage({
+      type: "OFFSCREEN_" + msg.type.slice(8), lang: msg.lang, pcm: msg.pcm, tabId, modelBase: s.tinyasrModelBase
+    })).catch(e=>{ if(tabId!=null) chrome.tabs.sendMessage(tabId,{type:"TINYASR_STATUS",message:"TinyASR offscreen failed: "+e.message}).catch(()=>{}); });
+    return;
+  }
+  if ((msg.type === "TINYASR_EVENT" || msg.type === "TINYASR_STATUS") && msg.tabId != null) {
+    chrome.tabs.sendMessage(msg.tabId, msg).catch(()=>{});
+    return;
+  }
   if (msg.type === "SETTINGS_CHANGED") {
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       if (tabs[0]) chrome.tabs.sendMessage(tabs[0].id, msg).catch(() => {});
     });
   }
 });
+
+// --- TinyASR offscreen engine relay ---
+let offscreenReady=null;
+async function ensureOffscreen(){
+  if(offscreenReady) return offscreenReady;
+  offscreenReady=(async()=>{
+    const ctxs=await chrome.runtime.getContexts({contextTypes:["OFFSCREEN_DOCUMENT"]}).catch(()=>[]);
+    if(!ctxs.length) await chrome.offscreen.createDocument({url:"offscreen.html",reasons:["WORKERS"],justification:"Run TinyASR Rust WASM speech recognition on video audio"});
+  })();
+  try{await offscreenReady}catch(e){offscreenReady=null;throw e}
+}

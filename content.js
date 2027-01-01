@@ -32,13 +32,13 @@
     if (!text || text === lastText) return;
     lastText = text; lastSource = source;
     const src = settings.sourceLang; // "en" | "et"
-    const [en, et] = src === "en"
-      ? [text, await TinyTranslator.translate(text, "en", "et")]
-      : [await TinyTranslator.translate(text, "et", "en"), text];
-    if (text !== lastText) return; // superseded while translating
-    elEN.textContent = en; elET.textContent = et;
+    // Show source line immediately; translation must not block subtitles.
+    if (src === "en") elEN.textContent = text; else elET.textContent = text;
+    applySettings(); status(source);
+    const other = await TinyTranslator.translate(text, src, src === "en" ? "et" : "en").catch(() => null);
+    if (text !== lastText || !other) return;
+    if (src === "en") elET.textContent = other; else elEN.textContent = other;
     applySettings();
-    status(source);
   }
 
   // --- Source 1: captions already on the page (works today, no model) ---
@@ -66,7 +66,7 @@
 
   // --- Source 2: TinyASR worker fed real video audio PCM ---
   function stopTinyASR() {
-    if (worker) { try { worker.terminate(); } catch {} worker = null; }
+    if (worker) { try { chrome.runtime.sendMessage({type:"TINYASR_STOP"}); } catch {} worker = null; }
     if (audioCtx) { try { audioCtx.close(); } catch {} audioCtx = null; }
   }
 
@@ -91,22 +91,10 @@
     // Silent on non-video pages in auto mode (this script runs on <all_urls>);
     // only complain if the user explicitly picked TinyASR mode.
     if (!video) { if (settings.mode === "tinyasr") status("No video found"); return; }
-    stopTinyASR(); // settings change / re-start must not stack workers
-    try {
-      worker = await createWorker();
-    } catch { status("Worker blocked on this page"); return; }
-    worker.onmessage = (e) => {
-      const m = e.data || {};
-      if (m.type === "status") status(m.ready ? "TinyASR live" : m.message);
-      if ((m.type === "partial" || m.type === "final") && m.text) show(m.text, "TinyASR");
-    };
-    // CSP-blocked blob workers fail async (no throw): surface it honestly.
-    // Real fix for strict-CSP sites is running TinyASR in an offscreen
-    // extension document and messaging PCM there (next step, see README).
-    worker.onerror = () => { status("TinyASR worker blocked by page CSP — captions fallback"); worker = null; };
-    // Blob workers can't resolve relative extension paths: pass asset URLs.
-    worker.postMessage({ type: "init", lang: settings.sourceLang,
-      wasmUrl: chrome.runtime.getURL("wasm/tinyasr_bg.wasm") });
+    stopTinyASR();
+    worker = true; // sentinel: engine lives in offscreen document (page-CSP-proof)
+    status("TinyASR loading model…");
+    chrome.runtime.sendMessage({ type: "TINYASR_INIT", lang: settings.sourceLang }).catch(()=>{});
 
     // captureStream: same-origin/CORS-clean video only; YouTube MSE often
     // yields silent/blocked audio — then tabCapture+offscreen is the path.
@@ -118,15 +106,18 @@
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const srcNode = audioCtx.createMediaStreamSource(stream);
     const proc = audioCtx.createScriptProcessor(4096, 1, 1); // deprecated but universal; AudioWorklet is the upgrade
+    let pcmBuf = [];
     proc.onaudioprocess = (ev) => {
       const input = ev.inputBuffer.getChannelData(0);
       const ratio = audioCtx.sampleRate / 16000;
-      const out = new Int16Array(Math.floor(input.length / ratio));
-      for (let i = 0; i < out.length; i++) {
+      for (let i = 0; i < Math.floor(input.length / ratio); i++) {
         const s = Math.max(-1, Math.min(1, input[Math.floor(i * ratio)]));
-        out[i] = s * 0x7fff;
+        pcmBuf.push(Math.round(s * 0x7fff));
       }
-      worker && worker.postMessage({ type: "pcm", pcm: out }, [out.buffer]);
+      if (pcmBuf.length >= 8000) { // ~0.5s chunks
+        const chunk = pcmBuf; pcmBuf = [];
+        chrome.runtime.sendMessage({ type: "TINYASR_PCM", lang: settings.sourceLang, pcm: chunk }).catch(()=>{});
+      }
     };
     srcNode.connect(proc); proc.connect(audioCtx.destination);
   }
@@ -170,6 +161,8 @@
 
   chrome.storage.sync.get(settings, (s) => { settings = { ...settings, ...s }; start(); });
   chrome.runtime.onMessage.addListener((msg) => {
+    if (msg.type === "TINYASR_EVENT" && msg.text) show(msg.text.slice(-160), "TinyASR");
+    if (msg.type === "TINYASR_STATUS" && msg.message) status(msg.message);
     if (msg.type === "SETTINGS_CHANGED") {
       settings = { ...settings, ...msg.settings }; applySettings();
       if (recognition) try { recognition.stop(); } catch {}
